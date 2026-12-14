@@ -3,15 +3,16 @@
  * @param {string} t
  * @return {character}
  */
-var findTheDifference = function(s, t) {
-    let map=new Map();
-    for(let i=0;i<s.length;i++){
-        map.set(s[i],(map.get(s[i])||0)+1)
+var findTheDifference = function(s,t) {
+    let result = 0;
+
+    for (let char of t) {
+        result += char.charCodeAt(0);
     }
-    for(let x of t){
-        if(!map.has(x) || map.get(x)===0){
-            return x;
-        }
-        map.set(x,map.get(x)-1)
+
+    for (let char of s) {
+        result -= char.charCodeAt(0);
     }
+
+    return String.fromCharCode(result);
 };
