@@ -10,13 +10,13 @@
  * @return {ListNode}
  */
 var reverseList = function(head) {
-    let prev=null;
     let curr=head;
+    let prev=null;
     while(curr){
-        let next = curr.next; // Save next node
-        curr.next = prev;     // Reverse the link
-        prev = curr;          // Move prev forward
-        curr = next;  
+        nextNode=curr.next;
+        curr.next=prev;
+        prev=curr;
+        curr=nextNode
     }
     return prev
 };
